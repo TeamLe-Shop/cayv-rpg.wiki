@@ -24,9 +24,10 @@ corresponding path. Their type will also be known. All this information
 will be contained in a manifest. Example:
 
 ```
-// name path type
-footstep snd/footstep.wav sound
-fields music/autismofields.xm xmsong
+// name path type [any extra parameters]
+footstep: snd/footstep.wav sound
+fields: music/autismofields.xm xmsong
+tiles: spritesheets/tiles.png sheet sheetdata/tiles.txt
 ```
 
 Bundles themselves will also have names, as well as priorities.
@@ -39,3 +40,11 @@ for this are as follows:
 dealing with them. (e.g. libarchive)
 * A single file will be easier to transfer from server to client
 
+### Retrieving resources
+
+Resources will obviously be in a file. Resources that are needed will be read into memory and dealt with accordingly (e.g. creating a `Mix_Chunk*` from some sound resource).
+Bundles hold all of their resources. A resource Manager will be used to introduce new Bundles and sift through them for the correct resource. Consider this hypothetical call:
+
+`SoundResource* s = manager.get("sound", "footstep");`
+
+This would instruct the manager to find the resource of type "sound" and name "footstep". If there are multiple occurences in different packages, the package with the higher priority is taken. If there are multiple occurrences with the same priority, the first one the manager comes across is taken.
